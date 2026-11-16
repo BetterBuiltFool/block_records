@@ -56,3 +56,10 @@ shadowJar {
 remapJar {
     inputFile.set shadowJar.archiveFile
 }
+
+sourceSets {
+    testmod {
+        compileClasspath += main.compileClasspath + main.output + project(":common").sourceSets.testmod.output
+        runtimeClasspath += main.runtimeClasspath + main.output + project(":common").sourceSets.testmod.output
+    }
+}
