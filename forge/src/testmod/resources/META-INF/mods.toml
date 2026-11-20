@@ -1,0 +1,18 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "testmod"
+version = "${version}"
+displayName = "Block Records Test Mod"
+description = '''
+Basic test mod that shows off the capabilities of Block Records
+'''
+
+[[dependencies.testmod]]
+modId = "block_records"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
