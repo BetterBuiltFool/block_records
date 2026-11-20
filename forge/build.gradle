@@ -2,15 +2,52 @@ plugins {
     id 'com.gradleup.shadow'
 }
 
+sourceSets {
+    testmod {
+        compileClasspath += main.compileClasspath + main.output + project(":common").sourceSets.testmod.output
+        runtimeClasspath += main.runtimeClasspath + main.output + project(":common").sourceSets.testmod.output
+    }
+}
+
 loom {
     forge {
         mixinConfig "block_records.mixins.json"
+    }
+    runs {
+        client {
+            source sourceSets.testmod
+        }
+        server {
+            source sourceSets.testmod
+        }
+    }
+
+    mods {
+        "testmod" {
+            sourceSet sourceSets.testmod
+            sourceSet project(":common").sourceSets.testmod
+        }
+    }
+}
+
+processTestmodResources {
+    inputs.property "version", project.version
+
+    filesMatching(["META-INF/mods.toml", "fabric.mod.json"]) {
+        expand "version": project.version
     }
 }
 
 architectury {
     platformSetupLoomIde()
     forge()
+}
+
+sourceSets {
+    testmod {
+        compileClasspath += main.compileClasspath + main.output + project(":common").sourceSets.testmod.output
+        runtimeClasspath += main.runtimeClasspath + project(":common").sourceSets.testmod.output
+    }
 }
 
 configurations {
@@ -21,6 +58,9 @@ configurations {
     compileClasspath.extendsFrom common
     runtimeClasspath.extendsFrom common
     developmentForge.extendsFrom common
+
+    testmodCompileClasspath.extendsFrom(compileClasspath)
+    testmodRuntimeClasspath.extendsFrom(runtimeClasspath)
 
     // Files in this configuration will be bundled into your mod using the Shadow plugin.
     // Don't use the `shadow` configuration from the plugin itself as it's meant for excluding files.
@@ -55,11 +95,4 @@ shadowJar {
 
 remapJar {
     inputFile.set shadowJar.archiveFile
-}
-
-sourceSets {
-    testmod {
-        compileClasspath += main.compileClasspath + main.output + project(":common").sourceSets.testmod.output
-        runtimeClasspath += main.runtimeClasspath + main.output + project(":common").sourceSets.testmod.output
-    }
 }
