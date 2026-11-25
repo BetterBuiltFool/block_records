@@ -35,6 +35,8 @@ configurations {
 }
 
 loom {
+    createRemapConfigurations(sourceSets.testmod)
+
     runs {
         client {
             source sourceSets.testmod
@@ -81,6 +83,10 @@ dependencies {
 
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.2"
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-chunk:5.2.2"
+
+    modTestmodImplementation("com.simibubi.create:create-fabric:${create_version}.${create_fabric_version}") {
+        exclude(group: "net.fabricmc.fabric-api")
+    }
 }
 
 processResources {
@@ -99,9 +105,3 @@ shadowJar {
 remapJar {
     inputFile.set shadowJar.archiveFile
 }
-//sourceSets {
-//    testmod {
-//        compileClasspath += main.compileClasspath + main.output + project(":common").sourceSets.testmod.output
-//        runtimeClasspath += main.runtimeClasspath + main.output + project(":common").sourceSets.testmod.output
-//    }
-//}

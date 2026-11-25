@@ -10,6 +10,8 @@ sourceSets {
 }
 
 loom {
+    createRemapConfigurations(sourceSets.testmod)
+
     forge {
         mixinConfig "block_records.mixins.json"
     }
@@ -78,6 +80,15 @@ dependencies {
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
+    modTestmodImplementation("com.simibubi.create:create-${minecraft_version}:${create_version}${create_forge_version}:slim") {
+        transitive = false
+    }
+    modTestmodImplementation("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")
+    modTestmodCompileOnly("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_forge_version}")
+    modTestmodRuntimeOnly("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_forge_version}")
+    modTestmodImplementation("com.tterrag.registrate:Registrate:${registrate_forge_version}")
+    modTestmodRuntimeOnly("io.github.llamalad7:mixinextras-forge:0.4.1")
+    forgeRuntimeLibrary("io.github.llamalad7:mixinextras-forge:0.4.1")
 }
 
 processResources {

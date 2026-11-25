@@ -29,6 +29,60 @@ subprojects {
         // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
         // See https://docs.gradle.org/current/userguide/declaring_repositories.html
         // for more information about repositories.
+        maven {
+            name = "Modrinth"
+            url = "https://api.modrinth.com/maven"
+//            content {
+//                includeGroup "maven.modrinth"
+//            }
+        }
+        maven {
+            name = "createmod"
+            url = "https://maven.createmod.net"
+            content {
+                includeGroup "com.simibubi.create"
+                includeGroup "net.createmod.ponder"
+                includeGroup "dev.engine-room.flywheel"
+            }
+        }
+        maven {
+            name = "ithundxrMirror"
+            url = "https://maven.ithundxr.dev/mirror"
+            content {
+                includeGroup "com.tterrag.registrate"
+            }
+        }
+        maven {
+            name = "devos"
+            url = "https://mvn.devos.one/"
+        }
+        maven {
+            name = "devosReleases"
+            url = "https://mvn.devos.one/releases"
+        }
+        maven {
+            name = "devosSnapshots"
+            url = "https://mvn.devos.one/snapshots/"
+        }
+        maven {
+            url = "https://maven.jamieswhiteshirt.com/libs-release/"
+            content {
+                includeGroup "com.jamieswhiteshirt"
+            }
+        }
+        maven {
+            url = "https://jitpack.io"
+            content {
+                includeGroup "com.github.llamalad7.mixinextras"
+            }
+        }
+        maven {
+            name = "Fuzs Mod Resources"
+            url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
+            content {
+                includeGroup "fuzs.forgeconfigapiport"
+            }
+        }
     }
 
     loom {
