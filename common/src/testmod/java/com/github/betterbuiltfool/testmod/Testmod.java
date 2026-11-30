@@ -1,5 +1,7 @@
 package com.github.betterbuiltfool.testmod;
 
+import com.github.betterbuiltfool.testmod.registry.BlockRegistry;
+import com.github.betterbuiltfool.testmod.registry.DataRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,5 +16,8 @@ public final class Testmod {
     
     public static void init() {
         LOGGER.info("Loading Testmod");
+        
+        BlockRegistry.register();
+        DataRegistry.register();
     }
 }
