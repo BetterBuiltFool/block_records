@@ -1,14 +1,16 @@
 package com.github.betterbuiltfool.testmod.registry;
 
 import com.github.betterbuiltfool.testmod.Testmod;
+import com.github.betterbuiltfool.testmod.blockdata.BlockColor;
 import com.github.betterbuiltfool.testmod.blocks.DyeableConcretePowder;
 import com.github.betterbuiltfool.testmod.blocks.DyedConcrete;
+import com.github.betterbuiltfool.testmod.items.DyeableConcretePowderItem;
+import com.github.betterbuiltfool.testmod.items.DyedConcreteItem;
+import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -36,11 +38,29 @@ public final class BlockRegistry {
         
         DYED_CONCRETE_ITEM = ITEMS.register(
                 "concrete_dyed",
-                () -> new BlockItem(DYED_CONCRETE.get(), new Item.Properties().arch$tab(CreativeModeTabs.COLORED_BLOCKS))
+                () -> new DyedConcreteItem(DYED_CONCRETE.get(), new Item.Properties())
         );
         DYEABLE_CONCRETE_POWDER_ITEM = ITEMS.register(
                 "concrete_powder_dyeable",
-                () -> new BlockItem(DYEABLE_CONCRETE_POWDER.get(), new Item.Properties().arch$tab(CreativeModeTabs.COLORED_BLOCKS))
+                () -> new DyeableConcretePowderItem(DYEABLE_CONCRETE_POWDER.get(), new Item.Properties())
+        );
+        
+        CreativeTabRegistry.appendStack(
+                CreativeModeTabs.COLORED_BLOCKS,
+                () -> {
+                    ItemStack stack = new ItemStack(DYED_CONCRETE_ITEM.get());
+                    stack.getOrCreateTag().putString(BlockColor.DATA_VALUE_COLOR, DyeColor.WHITE.getName());
+                    return stack;
+                }
+        );
+        
+        CreativeTabRegistry.appendStack(
+                CreativeModeTabs.COLORED_BLOCKS,
+                () -> {
+                    ItemStack stack = new ItemStack(DYEABLE_CONCRETE_POWDER_ITEM.get());
+                    stack.getOrCreateTag().putString(BlockColor.DATA_VALUE_COLOR, DyeColor.WHITE.getName());
+                    return stack;
+                }
         );
         
         BLOCKS.register();
