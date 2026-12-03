@@ -7,6 +7,7 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -33,9 +34,14 @@ public final class BlockRegistry {
                 Blocks.WHITE_CONCRETE_POWDER
         )));
         
-        DYED_CONCRETE_ITEM = ITEMS.register("concrete_dyed", () -> new BlockItem(DYED_CONCRETE.get(), new Item.Properties()));
-        DYEABLE_CONCRETE_POWDER_ITEM = ITEMS.register("concrete_powder_dyeable", () -> new BlockItem(DYEABLE_CONCRETE_POWDER.get(), new Item.Properties()));
-        
+        DYED_CONCRETE_ITEM = ITEMS.register(
+                "concrete_dyed",
+                () -> new BlockItem(DYED_CONCRETE.get(), new Item.Properties().arch$tab(CreativeModeTabs.COLORED_BLOCKS))
+        );
+        DYEABLE_CONCRETE_POWDER_ITEM = ITEMS.register(
+                "concrete_powder_dyeable",
+                () -> new BlockItem(DYEABLE_CONCRETE_POWDER.get(), new Item.Properties().arch$tab(CreativeModeTabs.COLORED_BLOCKS))
+        );
         
         BLOCKS.register();
         ITEMS.register();
