@@ -1,4 +1,4 @@
 {
-  "item.testmod.concrete_dyed": "Dyed Concrete Block",
-  "item.testmod.concrete_powder_dyeable": "Dyeable Concrete Powder"
+  "block.testmod.concrete_dyed": "Dyed Concrete Block",
+  "block.testmod.concrete_powder_dyeable": "Dyeable Concrete Powder"
 }
