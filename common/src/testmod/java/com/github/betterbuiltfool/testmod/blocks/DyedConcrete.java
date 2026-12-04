@@ -1,9 +1,44 @@
 package com.github.betterbuiltfool.testmod.blocks;
 
+import com.github.betterbuiltfool.BlockRecords;
+import com.github.betterbuiltfool.testmod.blockdata.BlockColor;
+import com.github.betterbuiltfool.testmod.registry.DataRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
 
 public class DyedConcrete extends Block {
     public DyedConcrete(Properties properties) {
         super(properties);
+    }
+    
+    @Override
+    public @NotNull List<ItemStack> getDrops(BlockState blockState,
+                                             LootParams.Builder builder
+    ) {
+        Level level = builder.getLevel();
+        Vec3 origin = builder.getParameter(LootContextParams.ORIGIN);
+        BlockPos pos = BlockPos.containing(origin);
+        
+        ItemStack stack = new ItemStack(this);
+        
+        if (!level.isClientSide()) {
+            BlockColor colorData = BlockRecords.get(level, pos, DataRegistry.BLOCK_COLOR);
+            DyeColor color = DyeColor.WHITE;
+            if (colorData != null) {
+                color = colorData.color();
+            }
+            stack.getOrCreateTag().putString(BlockColor.DATA_VALUE_COLOR, color.getName());
+        }
+        return List.of(stack);
     }
 }
