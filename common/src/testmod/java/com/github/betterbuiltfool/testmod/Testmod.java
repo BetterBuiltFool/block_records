@@ -2,6 +2,7 @@ package com.github.betterbuiltfool.testmod;
 
 import com.github.betterbuiltfool.testmod.registry.BlockRegistry;
 import com.github.betterbuiltfool.testmod.registry.DataRegistry;
+import com.github.betterbuiltfool.testmod.registry.RecipeRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,5 +20,6 @@ public final class Testmod {
         
         BlockRegistry.register();
         DataRegistry.register();
+        RecipeRegistry.register();
     }
 }
