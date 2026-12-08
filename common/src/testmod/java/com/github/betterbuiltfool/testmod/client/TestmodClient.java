@@ -6,6 +6,10 @@ import com.github.betterbuiltfool.testmod.registry.BlockRegistry;
 import com.github.betterbuiltfool.testmod.registry.DataRegistry;
 import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,6 +23,14 @@ public class TestmodClient {
         ColorHandlerRegistry.registerBlockColors(
                 TestmodClient::blockTintGetter,
                 BlockRegistry.DYED_CONCRETE.get()
+        );
+        ColorHandlerRegistry.registerItemColors(
+                TestmodClient::itemTintGetter,
+                BlockRegistry.DYEABLE_CONCRETE_POWDER_ITEM.get()
+        );
+        ColorHandlerRegistry.registerItemColors(
+                TestmodClient::itemTintGetter,
+                BlockRegistry.DYED_CONCRETE_ITEM.get()
         );
     }
     
@@ -37,6 +49,27 @@ public class TestmodClient {
                         Math.round(rgb[2] * 255);
         }
         
+        return tintColor;
+    }
+    
+    private static int itemTintGetter(
+            ItemStack stack,
+            int tintIndex
+    ) {
+        if (tintIndex != 0) return -1;
+        int tintColor = 0xFFFFFFFF;
+        
+        CompoundTag tag = stack.getTag();
+        if (tag != null && tag.contains(BlockColor.DATA_VALUE_COLOR, Tag.TAG_STRING)) {
+            
+            String colorName = tag.getString(BlockColor.DATA_VALUE_COLOR);
+            DyeColor color = DyeColor.byName(colorName, DyeColor.WHITE);
+            float[] rgb = color.getTextureDiffuseColors();
+            tintColor = 0xFF000000 |
+                        (Math.round(rgb[0] * 255) << 16) |
+                        (Math.round(rgb[1] * 255) << 8) |
+                        Math.round(rgb[2] * 255);
+        }
         return tintColor;
     }
 }
