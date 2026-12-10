@@ -5,6 +5,7 @@ import com.github.betterbuiltfool.testmod.blockdata.BlockColor;
 import com.github.betterbuiltfool.testmod.registry.BlockRegistry;
 import com.github.betterbuiltfool.testmod.registry.DataRegistry;
 import dev.architectury.registry.client.rendering.ColorHandlerRegistry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class TestmodClient {
+    
     public static void init() {
         ColorHandlerRegistry.registerBlockColors(
                 TestmodClient::blockTintGetter,
@@ -37,9 +39,15 @@ public class TestmodClient {
     public static int blockTintGetter(BlockState state, BlockAndTintGetter blockAndTintGetter, BlockPos pos, int tintIndex) {
         if (tintIndex != 0 || blockAndTintGetter == null || pos == null) return -1;
         
+        Level level;
+
         int tintColor = 0xFFFFFFFF;
-        if (!(blockAndTintGetter instanceof Level level)) return tintColor;
-        
+        if (!(blockAndTintGetter instanceof Level)) {
+            level = Minecraft.getInstance().level;
+        } else {
+            level = (Level) blockAndTintGetter;
+        }
+
         BlockColor blockColor = BlockRecords.get(level, pos, DataRegistry.BLOCK_COLOR);
         if (blockColor != null) {
             float[] rgb = blockColor.color().getTextureDiffuseColors();
@@ -48,7 +56,6 @@ public class TestmodClient {
                         (Math.round(rgb[1] * 255) << 8)  |
                         Math.round(rgb[2] * 255);
         }
-        
         return tintColor;
     }
     
