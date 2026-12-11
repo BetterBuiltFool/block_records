@@ -15,3 +15,5 @@
 /fabric/run/*
 /forge/run/
 /fabric/run/
+/common/.gradle/.architectury-transformer/debug.log
+/common/.gradle/architectury-cache/projectID

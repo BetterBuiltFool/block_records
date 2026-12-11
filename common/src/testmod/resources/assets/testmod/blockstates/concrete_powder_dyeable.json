@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "testmod:block/concrete_powder_dyeable"
+    }
+  }
+}

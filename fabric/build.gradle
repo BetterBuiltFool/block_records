@@ -7,6 +7,13 @@ architectury {
     fabric()
 }
 
+sourceSets {
+    testmod {
+        compileClasspath += main.compileClasspath + main.output + project(":common").sourceSets.testmod.output
+        runtimeClasspath += main.runtimeClasspath + project(":common").sourceSets.testmod.output
+    }
+}
+
 configurations {
     common {
         canBeResolved = true
@@ -16,11 +23,42 @@ configurations {
     runtimeClasspath.extendsFrom common
     developmentFabric.extendsFrom common
 
+    testmodCompileClasspath.extendsFrom(compileClasspath)
+    testmodRuntimeClasspath.extendsFrom(runtimeClasspath)
+
     // Files in this configuration will be bundled into your mod using the Shadow plugin.
     // Don't use the `shadow` configuration from the plugin itself as it's meant for excluding files.
     shadowBundle {
         canBeResolved = true
         canBeConsumed = false
+    }
+}
+
+loom {
+    createRemapConfigurations(sourceSets.testmod)
+
+    runs {
+        client {
+            source sourceSets.testmod
+        }
+        server {
+            source sourceSets.testmod
+        }
+    }
+
+    mods {
+        "testmod" {
+            sourceSet sourceSets.testmod
+            sourceSet project(":common").sourceSets.testmod
+        }
+    }
+}
+
+processTestmodResources {
+    inputs.property "version", project.version
+
+    filesMatching(["META-INF/mods.toml", "fabric.mod.json"]) {
+        expand "version": project.version
     }
 }
 
@@ -45,6 +83,10 @@ dependencies {
 
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.2"
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-chunk:5.2.2"
+
+    modTestmodImplementation("com.simibubi.create:create-fabric:${create_version}.${create_fabric_version}") {
+        exclude(group: "net.fabricmc.fabric-api")
+    }
 }
 
 processResources {

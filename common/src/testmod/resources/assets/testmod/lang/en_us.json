@@ -1,0 +1,6 @@
+{
+  "block.testmod.concrete_dyed": "Dyed Concrete Block",
+  "block.testmod.concrete_powder_dyeable": "Dyeable Concrete Powder",
+
+  "tooltip.testmod.color_data.value": "Color: %s"
+}

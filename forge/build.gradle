@@ -2,15 +2,54 @@ plugins {
     id 'com.gradleup.shadow'
 }
 
+sourceSets {
+    testmod {
+        compileClasspath += main.compileClasspath + main.output + project(":common").sourceSets.testmod.output
+        runtimeClasspath += main.runtimeClasspath + main.output + project(":common").sourceSets.testmod.output
+    }
+}
+
 loom {
+    createRemapConfigurations(sourceSets.testmod)
+
     forge {
         mixinConfig "block_records.mixins.json"
+    }
+    runs {
+        client {
+            source sourceSets.testmod
+        }
+        server {
+            source sourceSets.testmod
+        }
+    }
+
+    mods {
+        "testmod" {
+            sourceSet sourceSets.testmod
+            sourceSet project(":common").sourceSets.testmod
+        }
+    }
+}
+
+processTestmodResources {
+    inputs.property "version", project.version
+
+    filesMatching(["META-INF/mods.toml", "fabric.mod.json"]) {
+        expand "version": project.version
     }
 }
 
 architectury {
     platformSetupLoomIde()
     forge()
+}
+
+sourceSets {
+    testmod {
+        compileClasspath += main.compileClasspath + main.output + project(":common").sourceSets.testmod.output
+        runtimeClasspath += main.runtimeClasspath + project(":common").sourceSets.testmod.output
+    }
 }
 
 configurations {
@@ -21,6 +60,9 @@ configurations {
     compileClasspath.extendsFrom common
     runtimeClasspath.extendsFrom common
     developmentForge.extendsFrom common
+
+    testmodCompileClasspath.extendsFrom(compileClasspath)
+    testmodRuntimeClasspath.extendsFrom(runtimeClasspath)
 
     // Files in this configuration will be bundled into your mod using the Shadow plugin.
     // Don't use the `shadow` configuration from the plugin itself as it's meant for excluding files.
@@ -38,6 +80,15 @@ dependencies {
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
+    modTestmodImplementation("com.simibubi.create:create-${minecraft_version}:${create_version}${create_forge_version}:slim") {
+        transitive = false
+    }
+    modTestmodImplementation("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")
+    modTestmodCompileOnly("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_forge_version}")
+    modTestmodRuntimeOnly("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_forge_version}")
+    modTestmodImplementation("com.tterrag.registrate:Registrate:${registrate_forge_version}")
+    modTestmodRuntimeOnly("io.github.llamalad7:mixinextras-forge:0.4.1")
+    forgeRuntimeLibrary("io.github.llamalad7:mixinextras-forge:0.4.1")
 }
 
 processResources {
