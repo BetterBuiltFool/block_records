@@ -39,14 +39,11 @@ public class TestmodClient {
     public static int blockTintGetter(BlockState state, BlockAndTintGetter blockAndTintGetter, BlockPos pos, int tintIndex) {
         if (tintIndex != 0 || blockAndTintGetter == null || pos == null) return -1;
         
-        Level level;
+        Level level = Minecraft.getInstance().level;
 
         int tintColor = 0xFFFFFFFF;
-        if (!(blockAndTintGetter instanceof Level)) {
-            level = Minecraft.getInstance().level;
-        } else {
-            level = (Level) blockAndTintGetter;
-        }
+        
+        if (level == null) return tintColor;
 
         BlockColor blockColor = BlockRecords.get(level, pos, DataRegistry.BLOCK_COLOR);
         if (blockColor != null) {
