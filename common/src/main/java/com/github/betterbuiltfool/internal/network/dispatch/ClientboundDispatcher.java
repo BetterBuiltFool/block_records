@@ -2,12 +2,12 @@ package com.github.betterbuiltfool.internal.network.dispatch;
 
 import com.github.betterbuiltfool.BlockRecords;
 import com.github.betterbuiltfool.internal.SyncedChunkData;
+import com.github.betterbuiltfool.internal.network.BlockRecordsNetwork;
 import com.github.betterbuiltfool.internal.network.payload.DataClear;
 import com.github.betterbuiltfool.internal.network.payload.DataSync;
 import com.github.betterbuiltfool.records.ClientSyncable;
 import com.github.betterbuiltfool.records.types.SerializableDataType;
 import com.github.betterbuiltfool.registry.BlockRecordsRegistry;
-import dev.architectury.networking.NetworkManager;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -32,7 +32,7 @@ public class ClientboundDispatcher {
         DataSync payload = new DataSync(typeID, dataTag, List.of(positions));
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         payload.write(buffer);
-        NetworkManager.sendToPlayer( player, payload.getID(), buffer);
+        BlockRecordsNetwork.CHANNEL.sendToPlayer(player, payload);
     }
     
     public static void dispatchClearPacket(
@@ -45,7 +45,7 @@ public class ClientboundDispatcher {
         DataClear payload = new DataClear(typeID, List.of(positions));
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
         payload.write(buffer);
-        NetworkManager.sendToPlayer(player, payload.getID(), buffer);
+        BlockRecordsNetwork.CHANNEL.sendToPlayer(player, payload);
     }
     
     public static void syncChunk(
