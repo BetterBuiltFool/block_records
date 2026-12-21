@@ -3,7 +3,6 @@ package com.github.betterbuiltfool.testmod.blockdata;
 import com.github.betterbuiltfool.records.ClientSyncable;
 import com.github.betterbuiltfool.records.PersistentData;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.item.DyeColor;
 
 public record BlockColor (DyeColor color) implements PersistentData, ClientSyncable {

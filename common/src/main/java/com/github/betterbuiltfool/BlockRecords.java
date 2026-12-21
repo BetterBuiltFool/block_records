@@ -5,7 +5,6 @@ import com.github.betterbuiltfool.internal.network.BlockRecordsNetwork;
 import com.github.betterbuiltfool.internal.storage.ChunkDataFetcher;
 import com.github.betterbuiltfool.records.BlockData;
 import com.github.betterbuiltfool.records.types.BlockDataType;
-import com.github.betterbuiltfool.registry.BlockRecordsRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
